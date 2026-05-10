@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Block.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(56, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_front_hitbox"]
+size = Vector2(18, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_hitbox"]
+size = Vector2(42, 18)
+
+[node name="Block" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.333333, 0.384314, 0.458824, 1)
+polygon = PackedVector2Array(-28, -32, 28, -32, 28, 32, -28, 32)
+
+[node name="TopStripe" type="Polygon2D" parent="."]
+color = Color(0.501961, 0.596078, 0.772549, 1)
+polygon = PackedVector2Array(-28, -32, 28, -32, 28, -22, -28, -22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="FrontCollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-19, 10)
+shape = SubResource("RectangleShape2D_front_hitbox")
+
+[node name="BottomCollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 23)
+shape = SubResource("RectangleShape2D_bottom_hitbox")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
